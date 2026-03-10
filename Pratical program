@@ -1,0 +1,30 @@
+class Solution:
+    def minJumps(self, arr):
+        n = len(arr)
+        
+        # If the first element is 0, we can't move anywhere
+        if arr[0] == 0:
+            return -1
+        
+        jumps = 0
+        current_end = 0
+        max_reach = 0
+        
+        # We iterate up to n-1 because once we reach or pass 
+        # the last index, we don't need another jump.
+        for i in range(n - 1):
+            # Update the furthest we can possibly reach
+            max_reach = max(max_reach, i + arr[i])
+            
+            # If we've reached the end of the range for the current jump
+            if i == current_end:
+                jumps += 1
+                current_end = max_reach
+                
+                # If at any point current_end reaches or exceeds 
+                # the last index, we are done.
+                if current_end >= n - 1:
+                    return jumps
+            
+            # If we haven't reached the end and can't move further
+            if i >= max_reach:
